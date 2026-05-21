@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — BetterBasket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="topbar"></div>
+
+  <div class="layout">
+    <!-- ───────────────── Sidebar ───────────────── -->
+    <aside class="sidebar">
+      <div class="logo" title="BetterBasket">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f1782e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17 L9 11 L13 15 L21 6" />
+          <polyline points="15 6 21 6 21 12" />
+        </svg>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-icon" title="Dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button class="nav-icon" title="Stores">
+          <svg viewBox="0 0 24 24"><path d="M3 9 L4 4 H20 L21 9 M4 9 V20 H20 V9 M3 9 H21"/></svg>
+        </button>
+        <button class="nav-icon" title="Imports">
+          <svg viewBox="0 0 24 24"><path d="M4 6 H10 L12 8 H20 V18 H4 Z"/><path d="M12 11 V16 M9.5 13.5 L12 16 L14.5 13.5"/></svg>
+        </button>
+        <button class="nav-icon" title="Settings">
+          <svg viewBox="0 0 24 24"><path d="M4 7 H20 M4 12 H20 M4 17 H20"/><circle cx="9" cy="7" r="2.2" fill="#141d36"/><circle cx="15" cy="12" r="2.2" fill="#141d36"/><circle cx="8" cy="17" r="2.2" fill="#141d36"/></svg>
+        </button>
+        <button class="nav-icon active" title="Analytics">
+          <svg viewBox="0 0 24 24"><path d="M4 19 V5 M4 19 H20 M8 16 V12 M12 16 V8 M16 16 V10"/></svg>
+        </button>
+      </nav>
+
+      <div class="avatar">VV</div>
+    </aside>
+
+    <!-- ───────────────── Main panel ───────────────── -->
+    <main class="panel">
+      <h1 class="page-title">Analytics</h1>
+
+      <!-- Top tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="aggregate">Aggregate</button>
+        <button class="tab" data-tab="item">Item Level</button>
+        <button class="tab" data-tab="promo">Item Level Promo</button>
+        <button class="tab" data-tab="strategies">Strategies &amp; Batches</button>
+      </div>
+
+      <!-- Filter row -->
+      <div class="filter-row">
+        <div class="filters">
+          <div class="filter" data-filter="store">
+            <svg class="fi" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.4"/></svg>
+            <span class="flabel">All Stores</span>
+            <svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="filter" data-filter="period">
+            <svg class="fi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>
+            <span class="flabel">Past 2 Months</span>
+            <svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="filter" data-filter="categories">
+            <svg class="fi" viewBox="0 0 24 24"><path d="M4 7 H11 L13 9 H20 V18 H4 Z"/></svg>
+            <span class="flabel">Categories</span>
+            <svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="filter" data-filter="brands">
+            <svg class="fi" viewBox="0 0 24 24"><path d="M4 13 L11 6 H18 V13 L11 20 Z"/><circle cx="14.5" cy="9.5" r="1.4" fill="#5b6577"/></svg>
+            <span class="flabel">Brands</span>
+            <svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="filter" data-filter="vendors">
+            <svg class="fi" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="1"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="flabel">Vendors</span>
+            <svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="filter" data-filter="delivery">
+            <svg class="fi" viewBox="0 0 24 24"><path d="M3 7 H14 V16 H3 Z M14 10 H18 L21 13 V16 H14 Z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+            <span class="flabel">Delivery Type</span>
+            <svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+
+        <div class="price-toggle">
+          <button class="pt-opt" data-price="active">Active price</button>
+          <button class="pt-opt active" data-price="selling">Selling price</button>
+        </div>
+      </div>
+
+      <!-- Aggregate view -->
+      <section class="view" id="view-aggregate">
+        <div class="stats-label" id="statsLabel">PAST 2 MONTHS STATS</div>
+        <div class="stat-cards" id="statCards"></div>
+
+        <div class="chart-controls">
+          <div class="subtabs">
+            <button class="subtab active" data-view="actual">Actual Values</button>
+            <button class="subtab" data-view="store">Another Store</button>
+            <button class="subtab" data-view="lastYear">vs Last Year</button>
+            <button class="subtab" data-view="split">Value Split</button>
+          </div>
+          <div class="metric-controls">
+            <div class="select" id="primarySel">
+              <span>Revenue ($)</span>
+              <svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <span class="divider">|</span>
+            <div class="select" id="secondarySel">
+              <span>Margin ($)</span>
+              <svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="select" id="granularitySel">
+              <span>Weekly</span>
+              <svg class="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="chart-title" id="chartTitle">Actual Performance: Weekly Revenue ($) vs. Margin ($)</h2>
+        <div class="chart-wrap">
+          <canvas id="perfChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Placeholder views for the other tabs -->
+      <section class="view placeholder" id="view-item" hidden>
+        <div class="ph-card">Item Level analytics — selected filters apply here.</div>
+      </section>
+      <section class="view placeholder" id="view-promo" hidden>
+        <div class="ph-card">Item Level Promo analytics — promotion performance breakdown.</div>
+      </section>
+      <section class="view placeholder" id="view-strategies" hidden>
+        <div class="ph-card">Strategies &amp; Batches — pricing strategy runs.</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Dropdown menu (shared) -->
+  <div class="menu" id="menu" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
